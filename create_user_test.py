@@ -27,9 +27,11 @@ def positive_assert(first_name):
 def test_create_user_2_letter_in_first_name_get_success_response():
     positive_assert("Aa")
 
+
 # Test 2. "firstName" has 15 characters (maximum allowed)
 def test_create_user_15_letter_in_first_name_get_success_response():
     positive_assert("Aaaaaaaaaaaaaaa")
+
 
 # Negative checks for an invalid name: status 400 and the API's error message
 # (the server returns its messages in Spanish)
@@ -42,6 +44,8 @@ def negative_assert_symbol(first_name):
     assert (response.json()["message"] == "Has introducido un nombre de usuario no válido. "
                                           "El nombre solo puede contener letras del alfabeto latino, "
                                           "la longitud debe ser de 2 a 15 caracteres.")
+
+
 # Negative checks for a missing or empty "firstName": status 400 and the API's error message
 def negative_assert_no_firstname(user_body):
     response = sender_stand_request.post_new_user(user_body)
@@ -49,6 +53,7 @@ def negative_assert_no_firstname(user_body):
     assert response.status_code == 400
     assert response.json()["code"] == 400
     assert response.json()["message"] == "No se han aprobado todos los parámetros requeridos"
+
 
 # Test 3. "firstName" has 1 character (below minimum)
 def test_create_user_1_letter_in_first_name_get_error_response():
@@ -74,6 +79,7 @@ def test_create_user_has_special_symbol_in_first_name_get_error_response():
 def test_create_user_has_number_in_first_name_get_error_response():
     negative_assert_symbol("123")
 
+
 # Test 8. The request has no "firstName" parameter
 def test_create_user_no_first_name_get_error_response():
     user_body = data.user_body.copy()
@@ -85,6 +91,7 @@ def test_create_user_no_first_name_get_error_response():
 def test_create_user_empty_first_name_get_error_response():
     user_body = get_user_body("")
     negative_assert_no_firstname(user_body)
+
 
 # Test 10. "firstName" is a number instead of a string
 def test_create_user_number_type_first_name_get_error_response():
