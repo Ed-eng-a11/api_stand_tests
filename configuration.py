@@ -1,4 +1,11 @@
-URL_SERVICE = "https://cnt-e9a6c2f2-887e-4ab7-a1fc-725bac280347.containerhub.tripleten-services.com"
+import os
+
+# Base URL of the Urban Grocers test server, without a trailing slash.
+# Read from the URL_SERVICE environment variable (each server instance has its own URL).
+URL_SERVICE = os.getenv(
+    "URL_SERVICE", "https://your-server.containerhub.tripleten-services.com"
+).rstrip("/")
+
 DOC_PATH = "/docs/"
 LOG_MAIN_PATH = "/api/logs/main/"
 USERS_TABLE_PATH = "/api/db/resources/user_model.csv"
